@@ -4,6 +4,7 @@ import { HeaderLogo } from "@/components/header-logo";
 import { Loader2 } from "lucide-react";
 import { WelcomeMsg } from "./welcome-msg";
 import { Filters } from "./filters";
+import { ThemeToggle } from "./theme-toggle";
 
 export const Header = () => {
   return (
@@ -14,7 +15,8 @@ export const Header = () => {
             <HeaderLogo />
             <Navigation />
           </div>
-          <div className="ml-auto">
+          <div className="flex items-center gap-x-2 ml-auto">
+            <ThemeToggle />
             <ClerkLoaded>
               <UserButton afterSignOutUrl="/" />
             </ClerkLoaded>

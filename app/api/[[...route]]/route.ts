@@ -1,4 +1,3 @@
-
 // import {z} from "zod";
 
 import { Hono } from 'hono'
@@ -9,6 +8,7 @@ import  accounts  from "./accounts";
 import  categories  from "./categories";
 import transactions from "./transactions"
 import summary from "./summary";
+import settings from "./settings";
 
 export const runtime = 'edge'
 
@@ -17,7 +17,8 @@ const app = new Hono().basePath('/api')
 .route("/accounts",accounts )
 .route("/categories", categories)
 .route("/transactions", transactions)
-.route("/summary", summary);
+.route("/summary", summary)
+.route("/settings", settings);
 
 
  

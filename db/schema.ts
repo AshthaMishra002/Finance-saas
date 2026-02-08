@@ -1,5 +1,3 @@
-
-
 import { z } from "zod";
 import { relations } from "drizzle-orm";
 import { 
@@ -63,4 +61,19 @@ export const transactionsRelations = relations(transactions, ({one}) => ({
 
 export const insertTransactionSchema = createInsertSchema(transactions, {
   date:z.coerce.date(),
-})
+});
+
+export const userSettings = pgTable("user_settings", {
+  id: text("id").primaryKey(),
+  userId: text("user_id").notNull().unique(),
+  currency: text("currency").default("USD").notNull(),
+  dateFormat: text("date_format").default("MM/DD/YYYY").notNull(),
+  theme: text("theme").default("light").notNull(), // 'light' | 'dark' | 'system'
+  emailNotifications: integer("email_notifications").default(1).notNull(), // 1 = enabled, 0 = disabled
+  budgetAlerts: integer("budget_alerts").default(1).notNull(),
+  monthlyBudgetLimit: integer("monthly_budget_limit"), // in cents
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow().notNull(),
+});
+
+export const insertUserSettingsSchema = createInsertSchema(userSettings);

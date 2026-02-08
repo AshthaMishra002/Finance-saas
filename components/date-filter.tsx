@@ -66,7 +66,7 @@ export const DateFilter = ()=>{
     return(
         <div>
             <Popover>
-                <PopoverTrigger>
+                <PopoverTrigger asChild>
                     <Button
                     disabled={false}
                     size="sm"
